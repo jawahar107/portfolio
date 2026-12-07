@@ -17,6 +17,15 @@ navLinks.querySelectorAll("a").forEach((a) =>
   })
 );
 
+// "#top" links: the sticky header can't be scrolled to, so scroll the page to 0
+document.querySelectorAll('a[href="#top"]').forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  })
+);
+
 // Reveal on scroll + count-up stats
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
