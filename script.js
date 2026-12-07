@@ -26,6 +26,21 @@ document.querySelectorAll('a[href="#top"]').forEach((a) =>
   })
 );
 
+// Light / dark theme toggle (choice is remembered)
+const themeBtn = document.getElementById("themeBtn");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+  if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f6f6f2" : "#0b0b0c");
+}
+applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  localStorage.setItem("theme", next);
+  applyTheme(next);
+});
+
 // Reveal on scroll + count-up stats
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
