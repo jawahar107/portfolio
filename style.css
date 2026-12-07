@@ -311,3 +311,13 @@ h3 { font-family: var(--display); font-weight: 600; }
 .v-fin:hover .bars i:nth-child(5) { animation-delay: .4s; }
 .v-fin:hover .bars i:nth-child(6) { animation-delay: .5s; }
 .v-fin:hover .bars i:nth-child(7) { animation-delay: .6s; }
+
+/* Staggered scroll reveals: items inside a section arrive one after another,
+   and replay every time the section scrolls back into view */
+.reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.rv-item:not(.rv-done) { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.reveal:not(.in) .rv-item { opacity: 0; transform: translateY(26px); }
+.reveal:not(.in) .rv-item.rv-left { transform: translateX(-22px); }
+.reveal:not(.in) .rv-item.rv-pop { transform: scale(.85); }
+.section-head .index { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .reveal:not(.in) .rv-item { opacity: 1; transform: none; } .rv-item { transition: none; } }

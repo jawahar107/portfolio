@@ -43,16 +43,55 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
+// Stagger the pieces inside each revealed section
+const groups = [
+  [".stats .stat", "", 0.12],
+  [".section-head > *", "rv-left", 0.1],
+  [".about-grid > *", "", 0.15],
+  [".skills-grid .skill-card", "", 0.08],
+  [".skills-grid .chips li", "rv-pop", 0.025],
+  [".timeline .job", "", 0.15],
+  [".job-body > ul:not(.chips) li", "rv-left", 0.06],
+  [".projects .project", "", 0.12],
+  [".edu-grid .edu-card", "", 0.12],
+  [".contact > *", "", 0.1],
+];
+if (!reduceMotion) {
+  groups.forEach(([sel, variant, step]) => {
+    const parents = new Map();
+    document.querySelectorAll(sel).forEach((el) => {
+      const key = el.parentElement;
+      const i = parents.get(key) || 0;
+      parents.set(key, i + 1);
+      el.classList.add("rv-item");
+      if (variant) el.classList.add(variant);
+      const base = sel.includes("chips") ? 0.25 : 0;
+      el.style.setProperty("--d", `${base + i * step}s`);
+    });
+  });
+  // Once an item has arrived, drop its slow transition so hover effects feel normal
+  document.addEventListener("transitionend", (e) => {
+    const el = e.target;
+    if (e.propertyName === "opacity" && el.classList && el.classList.contains("rv-item") && el.closest(".in")) el.classList.add("rv-done");
+  });
+}
+
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("in");
-      entry.target.querySelectorAll("[data-count]").forEach(countUp);
-      io.unobserve(entry.target);
+      const el = entry.target;
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+        if (el.classList.contains("in")) return;
+        el.classList.add("in");
+        el.querySelectorAll("[data-count]").forEach(countUp);
+      } else if (!entry.isIntersecting) {
+        // Fully off screen: reset so the animation plays again next time
+        el.classList.remove("in");
+        el.querySelectorAll(".rv-done").forEach((item) => item.classList.remove("rv-done"));
+      }
     });
   },
-  { threshold: 0.15 }
+  { threshold: [0, 0.15] }
 );
 document.querySelectorAll(".reveal, .project-visual").forEach((el) => io.observe(el));
 
