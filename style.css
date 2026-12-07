@@ -285,3 +285,19 @@ h3 { font-family: var(--display); font-weight: 600; }
   .project-info { padding: 28px; }
   .term-body { font-size: 12px; min-height: 290px; }
 }
+
+/* Toolbox logos */
+.skill-card .chips li { display: inline-flex; align-items: center; gap: 8px; }
+.skill-card .chips li img { width: 16px; height: 16px; flex: none; object-fit: contain; }
+
+/* Toolbox: every card takes the AI card's lime look on hover */
+.skill-card { position: relative; isolation: isolate; }
+.skill-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, var(--accent-dim), transparent 60%);
+  opacity: 0; transition: opacity .3s;
+}
+.skill-card:hover::before { opacity: 1; }
+.skill-card:hover { border-color: rgba(200,240,49,.3); }
+.skill-card h3 { transition: color .3s; }
+.skill-card:hover h3 { color: var(--accent); }
