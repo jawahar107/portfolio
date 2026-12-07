@@ -14,9 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>
-    // Apply the saved theme (or the system preference) before the page paints
+    // Start from the system theme; a manual switch only lasts for this visit
     (function () {
-      var t = localStorage.getItem("theme");
+      try { localStorage.removeItem("theme"); } catch (e) {}
+      var t = sessionStorage.getItem("theme");
       if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();

@@ -26,7 +26,7 @@ document.querySelectorAll('a[href="#top"]').forEach((a) =>
   })
 );
 
-// Light / dark theme toggle (choice is remembered)
+// Light / dark theme: follows the system, toggle overrides for this visit
 const themeBtn = document.getElementById("themeBtn");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 function applyTheme(t) {
@@ -37,8 +37,12 @@ function applyTheme(t) {
 applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
 themeBtn.addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-  localStorage.setItem("theme", next);
+  sessionStorage.setItem("theme", next);
   applyTheme(next);
+});
+// Follow the system theme live (e.g. macOS auto dark mode) unless switched by hand this visit
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+  if (!sessionStorage.getItem("theme")) applyTheme(e.matches ? "light" : "dark");
 });
 
 // Reveal on scroll + count-up stats
