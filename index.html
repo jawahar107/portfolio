@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jawahar V — Full Stack Developer</title>
+  <meta name="description" content="Jawahar V — Full Stack Developer in Chennai building multi-tenant SaaS with React, Node.js, Express and PostgreSQL, plus AI features with the Claude API." />
+  <meta property="og:title" content="Jawahar V — Full Stack Developer" />
+  <meta property="og:description" content="React · Node.js · PostgreSQL · AI integrations. Based in Chennai, India." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0c'/><text x='50%' y='58%' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%23c8f031'>JV</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a href="#top" class="logo" aria-label="Home"><span class="logo-mark">JV</span><span class="logo-dot"></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="Jawahar_Resume.pdf" class="btn btn-small" download>Résumé ↓</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow mono"><span class="pulse"></span> Available for opportunities · Chennai, India</p>
+        <h1>
+          Hi, I'm <span class="accent">Jawahar</span>.<br />
+          I build SaaS products<br />end to end<span class="accent">.</span>
+        </h1>
+        <p class="lede">
+          Full Stack Developer with 2 years shipping a multi-tenant property management platform on
+          <strong>React</strong>, <strong>Node.js</strong>, <strong>Express</strong> and <strong>PostgreSQL</strong> —
+          and now wiring <strong>Claude-powered AI features</strong> into it.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn">See my work</a>
+          <a href="mailto:jawahar9238@gmail.com" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/jawahar107" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://linkedin.com/in/jawahar-venkatesan" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="mailto:jawahar9238@gmail.com">Email ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="terminal reveal" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono">~/jawahar — zsh</span></div>
+        <pre class="mono term-body" id="termBody"></pre>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats reveal" id="about">
+      <div class="stat"><span class="num" data-count="2">0</span><span class="suffix">yrs</span><p>building production SaaS</p></div>
+      <div class="stat"><span class="num" data-count="60">0</span><span class="suffix">+</span><p>RESTful APIs shipped</p></div>
+      <div class="stat"><span class="num" data-count="30">0</span><span class="suffix">%</span><p>faster key API responses</p></div>
+      <div class="stat"><span class="num" data-count="8">0</span><span class="suffix">+</span><p>production modules</p></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about reveal">
+      <div class="section-head">
+        <span class="mono index">01</span>
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <p class="big">
+          I like owning a feature from the database schema to the last pixel — designing the API, securing it,
+          and making the UI feel effortless.
+        </p>
+        <div class="about-body">
+          <p>
+            At <strong>Appilite</strong> I work on PropertyAutomate, a multi-tenant property management platform.
+            I design REST APIs, build JWT authentication with role-based access across 5+ user roles, craft reusable
+            Material UI components, and tune PostgreSQL queries until they're fast.
+          </p>
+          <p>
+            Lately I've been integrating the <strong>Claude API</strong> into our Node.js services — prompt design,
+            structured JSON responses and streaming output straight into the React UI. I also ship with Docker,
+            Jenkins CI/CD and Git Flow, and I'm the person who reads the stack trace all the way down.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section reveal" id="skills">
+      <div class="section-head">
+        <span class="mono index">02</span>
+        <h2>Toolbox</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3 class="mono">// frontend</h3>
+          <ul class="chips"><li>React.js</li><li>Hooks</li><li>Material UI</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">// backend</h3>
+          <ul class="chips"><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>JWT</li><li>RBAC</li><li>Middleware</li><li>Socket.IO</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">// databases</h3>
+          <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Knex.js</li><li>MongoDB</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">// languages</h3>
+          <ul class="chips"><li>JavaScript (ES6+)</li><li>TypeScript</li><li>SQL</li><li>Python</li><li>Java</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">// devops &amp; testing</h3>
+          <ul class="chips"><li>Docker</li><li>Jenkins</li><li>CI/CD</li><li>Git / GitHub</li><li>Unit Testing</li><li>Postman</li></ul>
+        </div>
+        <div class="skill-card highlight">
+          <h3 class="mono">// ai</h3>
+          <ul class="chips"><li>Claude API</li><li>Prompt Engineering</li><li>Streaming</li><li>Claude</li><li>Cursor</li><li>Antigravity</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section reveal" id="experience">
+      <div class="section-head">
+        <span class="mono index">03</span>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-meta">
+            <span class="mono date">Feb 2025 — Present</span>
+            <span class="mono place">Chennai, India</span>
+          </div>
+          <div class="job-body">
+            <h3>Associate Software Developer</h3>
+            <p class="company">Appilite Inc. Pvt Ltd <span>· Client: PropertyAutomate</span></p>
+            <ul>
+              <li>Built and maintained a multi-tenant property management SaaS across <b>8+ production modules</b>, shipping <b>60+ RESTful APIs</b> and tuning queries to cut key API response times by <b>~30%</b>.</li>
+              <li>Implemented JWT authentication and role-based authorization for <b>5+ user roles</b>; built reusable, responsive React components with Material UI.</li>
+              <li>Building AI features by integrating the <b>Claude API</b> into Node.js/Express — prompt design, structured JSON output, and streaming responses to the React UI.</li>
+              <li>Containerized services with Docker and ran production releases via Git Flow and Jenkins CI/CD, verifying each deploy with QA and product during Agile sprints.</li>
+              <li>Debugged across frontend, APIs, database and containers; wrote unit tests and maintained Postman collections.</li>
+              <li>Used AI tools (Claude, Cursor, Antigravity) for analysis, debugging, tests and docs, and helped train and evaluate an AI system by preparing data, reviewing outputs and writing prompts.</li>
+            </ul>
+            <ul class="chips small"><li>React</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Docker</li><li>Jenkins</li><li>Claude API</li></ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <span class="mono date">Feb 2024 — Jun 2024</span>
+            <span class="mono place">India</span>
+          </div>
+          <div class="job-body">
+            <h3>Java Full Stack Developer Intern</h3>
+            <p class="company">Technologics Global Pvt Ltd</p>
+            <ul>
+              <li>Implemented Java backend components using OOP principles and Java collections.</li>
+              <li>Wrote and optimized SQL queries with joins and subqueries; debugged backend and database issues.</li>
+            </ul>
+            <ul class="chips small"><li>Java</li><li>SQL</li><li>OOP</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section reveal" id="projects">
+      <div class="section-head">
+        <span class="mono index">04</span>
+        <h2>Selected projects</h2>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-visual v-repair" aria-hidden="true">
+            <div class="map-dot d1"></div><div class="map-dot d2"></div><div class="map-dot d3"></div>
+            <div class="map-you"></div>
+            <span class="mono live">● live</span>
+          </div>
+          <div class="project-info">
+            <p class="mono tag">Real-time · MERN</p>
+            <h3>RepairPulse</h3>
+            <p>A real-time repair technician booking platform. Socket.IO matches customers with nearby technicians by service, location and live availability — with live repair tracking and role-based access.</p>
+            <ul class="chips small"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li><li>Socket.IO</li></ul>
+            <a class="link" href="https://github.com/jawahar107" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual v-fin" aria-hidden="true">
+            <div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:75%"></i><i style="--h:95%"></i></div>
+            <span class="mono balance">₹ budget ok</span>
+          </div>
+          <div class="project-info">
+            <p class="mono tag">Full stack · Dashboard</p>
+            <h3>FinTrack</h3>
+            <p>A personal finance tracker with JWT authentication, REST APIs for managing budgets, and an interactive Recharts dashboard to see where the money goes.</p>
+            <ul class="chips small"><li>React</li><li>Node.js</li><li>JWT</li><li>REST</li><li>Recharts</li></ul>
+            <a class="link" href="https://github.com/jawahar107" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual v-chain" aria-hidden="true">
+            <div class="block">#01</div><div class="block">#02</div><div class="block">#03</div>
+            <span class="mono trophy">🏆 Winner</span>
+          </div>
+          <div class="project-info">
+            <p class="mono tag">Hackathon · Blockchain</p>
+            <h3>ShareGOTO</h3>
+            <p>Winner of <b>HackGoto 2025</b>. Co-led a four-member team to build a blockchain-based real estate platform from idea to demo.</p>
+            <ul class="chips small"><li>Blockchain</li><li>Real estate</li><li>Team lead</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section reveal">
+      <div class="section-head">
+        <span class="mono index">05</span>
+        <h2>Education &amp; certifications</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <span class="mono date">2020 — 2024</span>
+          <h3>B.E., Computer Science and Engineering</h3>
+          <p>Saveetha Engineering College, Chennai</p>
+          <p class="mono cgpa">CGPA 8.3</p>
+        </div>
+        <div class="edu-card">
+          <span class="mono date">Certifications</span>
+          <ul class="cert-list">
+            <li>SQL Certificate — Infosys</li>
+            <li>Programming Certificate — Infosys</li>
+            <li>Java Full Stack Development — QSpiders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact reveal" id="contact">
+      <p class="mono eyebrow">06 — Contact</p>
+      <h2>Let's build something<br /><span class="accent">that ships.</span></h2>
+      <p class="lede">I'm open to full stack roles and interesting product work. The fastest way to reach me is email.</p>
+      <a href="mailto:jawahar9238@gmail.com" class="mail mono">jawahar9238@gmail.com</a>
+      <div class="contact-row">
+        <a href="tel:+919080489276" class="btn btn-ghost">+91 90804 89276</a>
+        <a href="https://linkedin.com/in/jawahar-venkatesan" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="https://github.com/jawahar107" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="Jawahar_Resume.pdf" class="btn" download>Download résumé</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Jawahar V</span>
+    <span>Built with HTML, CSS &amp; JS · Chennai</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
